@@ -1,0 +1,63 @@
+# Training Configuration
+
+# YOLOv8 Training
+yolo_training:
+  epochs: 100
+  batch_size: 32
+  imgsz: 640
+  optimizer: "SGD"
+  momentum: 0.937
+  weight_decay: 0.0005
+  lr0: 0.001  # initial learning rate
+  lrf: 0.01   # final learning rate
+  warmup_epochs: 3
+  patience: 15  # early stopping patience
+  
+  # Data augmentation
+  augmentation:
+    hsv_h: 0.015
+    hsv_s: 0.7
+    hsv_v: 0.4
+    degrees: 10
+    translate: 0.1
+    scale: 0.5
+    flipud: 0.5
+    fliplr: 0.5
+    mosaic: 1.0
+    mixup: 0.0
+
+# Audio Model Training
+audio_training:
+  epochs: 80
+  batch_size: 64
+  learning_rate: 0.0005
+  optimizer: "adam"
+  loss_function: "cross_entropy"
+  early_stopping: 10
+  
+  # Model architecture
+  model:
+    input_shape: [128, 128, 3]
+    conv_layers: 4
+    dense_layers: 2
+    dropout_rate: 0.3
+    num_classes: 5
+
+# Data Configuration
+data:
+  train_split: 0.7
+  val_split: 0.15
+  test_split: 0.15
+  random_seed: 42
+  
+# Validation
+validation:
+  interval: 5  # validate every N epochs
+  metrics: ["mAP50", "precision", "recall", "f1_score"]
+
+# Logging
+logging:
+  log_interval: 100
+  save_interval: 10
+  tensorboard: true
+  mlflow: true

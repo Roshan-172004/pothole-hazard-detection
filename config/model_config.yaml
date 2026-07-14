@@ -1,0 +1,53 @@
+# YOLOv8 Model Configuration
+yolo:
+  model_type: "YOLOv8n"  # nano, small, medium, large, xlarge
+  input_size: 640
+  confidence_threshold: 0.5
+  iou_threshold: 0.45
+  max_detections: 100
+  device: "cuda"  # cuda or cpu
+  
+  classes:
+    - pothole
+    - crack
+    - debris
+    - road_marking_damage
+    - patch
+
+# Audio Model Configuration
+audio:
+  sample_rate: 44100
+  n_mfcc: 40
+  n_fft: 2048
+  hop_length: 512
+  mel_scale: true
+  n_mels: 128
+  
+  classes:
+    - normal_engine
+    - engine_knock
+    - brake_failure
+    - transmission_issue
+    - suspension_damage
+
+# Model Paths
+models:
+  yolo_detector: "models/yolo_pothole_detector.pt"
+  audio_classifier: "models/audio_anomaly_classifier.pth"
+  severity_estimator: "models/severity_estimator.pkl"
+  onnx_detector: "models/optimized/pothole_detector.onnx"
+
+# Hazard Severity Thresholds
+severity:
+  low: 0.3
+  medium: 0.6
+  high: 0.8
+  critical: 0.95
+
+# Processing
+processing:
+  batch_size: 32
+  num_workers: 4
+  prefetch_factor: 2
+  video_fps: 30
+  frame_skip: 1  # Process every Nth frame for speed
