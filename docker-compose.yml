@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./logs:/app/logs
+    environment:
+      - PYTHONUNBUFFERED=1
+      - DEVICE=cuda
+    networks:
+      - pothole_network
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:13
+    environment:
+      POSTGRES_DB: pothole_db
+      POSTGRES_USER: pothole_user
+      POSTGRES_PASSWORD: pothole_pass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - pothole_network
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7-alpine
+    networks:
+      - pothole_network
+    ports:
+      - "6379:6379"
+
+volumes:
+  postgres_data:
+
+networks:
+  pothole_network:
+    driver: bridge
